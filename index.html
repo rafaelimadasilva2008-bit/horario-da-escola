@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>SmarTime Pro | EPBJC</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header-top">
+            <div class="logo-area">
+                <div class="school-logo-box"><img src="epbjc.svg" class="logo-img"></div>
+                <div class="brand-text"><h1>SmarTime Pro</h1><span>EPBJC Horários</span></div>
+            </div>
+            <div class="actions">
+                <button class="btn-outline" onclick="abrirLogin()">Área Restrita</button>
+                <button class="btn-primary" onclick="gerar()">⚡ Gerar Horário</button>
+            </div>
+        </header>
+<div class="search-container">
+    <input type="text" id="inputPesquisa" placeholder="Pesquisar por Turma (ex: 10ºI)..." onkeyup="filtrarTurmas()">
+    <select id="filtroDia" onchange="filtrarTurmas()">
+        <option value="Todos">Todos os Dias</option>
+        <option value="Segunda">Segunda</option>
+        <option value="Terca">Terça</option>
+        <option value="Quarta">Quarta</option>
+        <option value="Quinta">Quinta</option>
+        <option value="Sexta">Sexta</option>
+    </select>
+</div>
+        <main id="resultado">
+            <p style="text-align:center; padding:50px;">Clique em Gerar para ver o horário.</p>
+        </main>
+    </div>
+
+    <div id="modalLogin" class="modal-overlay">
+        <div class="modal-content glass-modal">
+            <h2 style="color:var(--primary-blue)">Login</h2>
+            <form onsubmit="event.preventDefault(); validarLogin();">
+                <div class="input-group">
+    <label>Utilizador</label>
+    <input type="text" id="username">
+</div>
+<div class="input-group">
+    <label>Palavra-passe</label>
+    <input type="password" id="password">
+</div>
+
+<button type="button" class="btn-primary" onclick="validarLogin()">Entrar</button>
+                <button type="button" class="btn-outline" style="width:100%; margin-top:10px;" onclick="fecharLogin()">Cancelar</button>
+            </form>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

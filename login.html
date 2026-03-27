@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Acesso Restrito - Gestão Escolar</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .login-card {
+            max-width: 400px;
+            margin: 100px auto;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container login-card">
+        <div class="logo-area" style="justify-content: center; margin-bottom: 20px;">
+            <div class="logo-placeholder">GE</div>
+            <h2 style="color: var(--primary-blue); margin: 0;">SchoolManager</h2>
+        </div>
+        <p>Introduza as suas credenciais para aceder ao sistema.</p>
+        <form id="loginForm">
+            <input type="text" id="username" placeholder="Utilizador" required>
+            <input type="password" id="password" placeholder="Palavra-passe" required>
+            <button type="submit" style="width: 100%; margin-top: 15px;">Entrar no Sistema</button>
+        </form>
+        <p id="erro" style="color: red; font-size: 14px;"></p>
+    </div>
+    <script>
+        // ... (o script de login que você já tem funciona perfeitamente aqui)
+    </script>
+</body>
+</html>

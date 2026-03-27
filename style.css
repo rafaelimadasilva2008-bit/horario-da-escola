@@ -1,0 +1,291 @@
+/* ================================================================
+   1. FUNDO E EFEITO VIDRO (GLASSMORPHISM)
+   ================================================================ */
+:root {
+    --primary-blue: #005596;
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.4);
+    --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* Gradiente vibrante de fundo */
+    background-attachment: fixed;
+    min-height: 100vh;
+    padding: 30px;
+}
+
+.container {
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* Painéis com efeito de vidro */
+.header-top, .turma-container, .modal-content {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow);
+    border-radius: 20px;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 40px;
+    margin-bottom: 30px;
+}
+
+/* ================================================================
+   2. TABELAS E INTERATIVIDADE (RELAXAMENTO AO PASSAR O RATO)
+   ================================================================ */
+.turma-container {
+    padding: 30px;
+    margin-bottom: 50px;
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 8px;
+}
+
+th {
+    background: rgba(0, 85, 150, 0.8);
+    color: white;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 14px;
+}
+
+/* Células de Aula */
+td {
+    padding: 15px;
+    text-align: center;
+    border-radius: 15px;
+    font-size: 13px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Efeito de mola ao relaxar */
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    cursor: default;
+}
+
+/* O "Relaxamento" quando o rato está por cima */
+td:hover {
+    transform: scale(1.08);
+    background: rgba(255, 255, 255, 0.9) !important;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    z-index: 10;
+}
+
+td b { color: #1a202c; display: block; margin-bottom: 5px; }
+td small { color: #4a5568; font-weight: 500; }
+
+.lunch-break {
+    background: rgba(0, 0, 0, 0.05) !important;
+    backdrop-filter: none;
+}
+
+.lunch-break td {
+    color: rgba(255,255,255,0.8);
+    font-size: 11px;
+    letter-spacing: 3px;
+    pointer-events: none;
+}
+
+/* ================================================================
+   3. CORES EXCLUSIVAS PARA AS 20 DISCIPLINAS
+   ================================================================ */
+/* Cada disciplina tem uma cor única de borda e sombra */
+
+.Programacao      { border-bottom: 4px solid #4facfe; }
+.Matematica       { border-bottom: 4px solid #ff0844; }
+.Portugues        { border-bottom: 4px solid #00c851; }
+.Ingles           { border-bottom: 4px solid #ffbb33; }
+.SistemasDigitais { border-bottom: 4px solid #9933cc; }
+.Redes            { border-bottom: 4px solid #33b5e5; }
+.BasedeDados      { border-bottom: 4px solid #ff8800; }
+.Hardware         { border-bottom: 4px solid #2bbbad; }
+.TIC              { border-bottom: 4px solid #4b515d; }
+.Fisica           { border-bottom: 4px solid #ec407a; }
+.EducacaoFisica   { border-bottom: 4px solid #8d6e63; }
+.Cidadania        { border-bottom: 4px solid #afb42b; }
+.WebDesign        { border-bottom: 4px solid #00bcd4; }
+.Marketing        { border-bottom: 4px solid #ff7043; }
+.Gestao           { border-bottom: 4px solid #5c6bc0; }
+.Economia         { border-bottom: 4px solid #26a69a; }
+.Direito          { border-bottom: 4px solid #78909c; }
+.ProjetoPAP       { border-bottom: 4px solid #000000; }
+.Psicologia       { border-bottom: 4px solid #f06292; }
+.ArtesVisuais     { border-bottom: 4px solid #ba68c8; }
+
+/* ================================================================
+   4. MODAIS E BOTÕES
+   ================================================================ */
+.btn-primary {
+    background: var(--primary-blue);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    filter: brightness(1.2);
+    transform: translateY(-2px);
+}
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top:0; left:0; width:100%; height:100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 100;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+/* ================================================================
+   4. JANELA DE LOGIN (MODAL VIDRADO) - APENAS ESTA SECÇÃO
+   ================================================================ */
+
+/* Fundo escurecido com desfoque */
+.modal-overlay {
+    display: none; 
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* Overlay suave */
+    backdrop-filter: blur(8px);    /* Desfoca o horário atrás */
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 9999;
+    transition: all 0.3s ease;
+}
+
+/* Caixa de Login em Vidro */
+.modal-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 380px;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.2); /* Transparência real */
+    backdrop-filter: blur(20px);         /* Vidro fosco profundo */
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 30px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    color: white; /* Texto em branco para contraste no vidro */
+}
+
+/* Título e Texto dentro do Modal */
+.modal-content h2 {
+    color: white !important;
+    border: none !important;
+    padding: 0;
+    margin-bottom: 10px;
+    font-size: 24px;
+}
+
+.modal-content p {
+    font-size: 13px;
+    margin-bottom: 25px;
+    opacity: 0.8;
+}
+
+/* Inputs Vidrados */
+.input-group label {
+    display: block;
+    text-align: left;
+    font-size: 12px;
+    margin-bottom: 5px;
+    color: rgba(255,255,255,0.9);
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    color: white;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.input-group input:focus {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: white;
+}
+
+/* Botão de Fechar (X) */
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 24px;
+    cursor: pointer;
+    color: white;
+    opacity: 0.6;
+}
+
+.close-btn:hover {
+    opacity: 1;
+}
+
+/* Animação de entrada (Pop) */
+@keyframes modalPop {
+    from { opacity: 0; transform: translate(-50%, -60%) scale(0.9); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+.modal-content {
+    animation: modalPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.search-container {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+#inputPesquisa, #filtroDia {
+    padding: 12px 20px;
+    border-radius: 15px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    color: var(--text-dark);
+    font-weight: 600;
+    outline: none;
+    flex: 1;
+}
+
+#inputPesquisa:focus {
+    border-color: var(--primary-blue);
+    background: white;
+}

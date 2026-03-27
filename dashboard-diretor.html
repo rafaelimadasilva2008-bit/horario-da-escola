@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>SmarTime Pro | Gestão Direção</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header-top">
+            <div class="logo-area">
+                <div class="school-logo-box"><img src="epbjc.svg" alt="Logo" class="logo-img"></div>
+                <div class="brand-text"><h1>Gestão de Horários</h1><span>Direção EPBJC</span></div>
+            </div>
+            <button class="btn-outline" onclick="window.location.href='/'">Sair</button>
+        </header>
+
+        <main>
+            <div style="margin-bottom: 20px;">
+                <button class="btn-primary" onclick="carregarHorarioEdicao()">🔄 Carregar Mapas Atuais</button>
+            </div>
+            <div id="area-edicao">
+                <p style="text-align: center; color: #718096;">Clique no botão acima para carregar os horários editáveis.</p>
+            </div>
+        </main>
+    </div>
+
+    <div id="modalEdicao" class="modal-overlay">
+        <div class="modal-content glass-modal">
+            <h2 id="editTitle" style="color: var(--primary-blue); font-size: 18px;">Editar Aula</h2>
+            <div class="input-group">
+                <label>Disciplina</label>
+                <input type="text" id="editDisc">
+            </div>
+            <div class="input-group">
+                <label>Professor</label>
+                <input type="text" id="editProf">
+            </div>
+            <input type="hidden" id="editDia">
+            <input type="hidden" id="editHora">
+            <input type="hidden" id="editTurma">
+            
+            <button class="btn-primary" style="width: 100%;" onclick="salvarEdicao()">Guardar Alterações</button>
+            <button onclick="fecharEdicao()" style="margin-top:10px; background:none; border:none; color:gray; cursor:pointer;">Cancelar</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+<section class="admin-section">
+    <h2>Gestão de Professores</h2>
+    
+    <div class="glass-form">
+        <input type="text" id="novoNomeProfessor" placeholder="Nome Completo do Professor">
+        <button onclick="adicionarProfessor()" class="btn-primary">Adicionar Professor</button>
+    </div>
+
+    <div id="listaProfessores" class="grid-professores">
+        </div>
+</section>
